@@ -1,5 +1,5 @@
-Se deben crear consultas SQL para responder a las siguientes 20 
-preguntas de negocio, demostrando capacidad analítica sobre los datos.
+/*Se deben crear consultas SQL para responder a las siguientes 20 
+preguntas de negocio, demostrando capacidad analítica sobre los datos.*/
 
 
 USE E_commerce;
