@@ -1,0 +1,1 @@
+-- Codigo sql de funciones almacenadas (DDL).

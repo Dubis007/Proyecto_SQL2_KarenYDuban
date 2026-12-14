@@ -1,0 +1,1 @@
+-- Codigo sql de triggers o disparadores (DDL).

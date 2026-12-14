@@ -1,0 +1,1 @@
+-- Codigo sql de eventos programados (DDL).
