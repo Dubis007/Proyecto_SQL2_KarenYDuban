@@ -1,63 +1,58 @@
-# Proyecto SQL II: Base de datos para comercio electrónico
+# Proyecto de Base de Datos para un E-commerce
 
-Proyecto académico de diseño y desarrollo de una base de datos relacional para una plataforma de comercio electrónico. Incluye el esquema y datos de prueba, consultas analíticas y objetos programables de MySQL para apoyar la operación, automatización, auditoría y administración de permisos.
+Proyecto académico desarrollado para el módulo **MySQL II** cuyo objetivo es diseñar e implementar el núcleo de una base de datos relacional (`E_commerce`) para una tienda en línea. Incluye el modelo normalizado con datos de prueba, 20 consultas analíticas de negocio, 20 funciones definidas por el usuario (UDFs), esquema de seguridad con roles y usuarios, 20 triggers de integridad y auditoría, 20 eventos programados y 20 procedimientos almacenados transaccionales.
 
-## Contenido
+## Integrantes
 
-| Archivo | Descripción |
-|---|---|
-| [`01_Esquema_y_Datos.sql`](./01_Esquema_y_Datos.sql) | Crea la base de datos `E_commerce`, sus tablas y relaciones, y carga datos de ejemplo. |
-| [`02_Consultas_Avanzadas.sql`](./02_Consultas_Avanzadas.sql) | Resuelve 20 preguntas de análisis de negocio: ventas, clientes, inventario, promociones, proveedores y demanda. |
-| [`03_Funciones.sql`](./03_Funciones.sql) | Define 20 funciones reutilizables para cálculos y reglas de negocio, como totales, descuentos, validaciones y lealtad. |
-| [`04_Seguridad.sql`](./04_Seguridad.sql) | Configura roles, usuarios, privilegios y vistas para distintos perfiles de acceso. |
-| [`05_Triggers.sql`](./05_Triggers.sql) | Define 20 disparadores para validar operaciones, actualizar datos relacionados y generar registros de auditoría. |
-| [`06_Eventos.sql`](./06_Eventos.sql) | Define 20 eventos programados para reportes, mantenimiento, alertas y tareas periódicas. |
-| [`07_Procedimientos_Almacenados.sql`](./07_Procedimientos_Almacenados.sql) | Define 20 procedimientos para operaciones como ventas, pagos, devoluciones, inventario y reportes. |
+- **Duban Camilo Bernal Rodríguez**
+- **Karen Yaritza Escobar Pinto**
+
+## Estructura del proyecto
+
+| Archivo                                                                    | Descripción                                                                                                                                           |
+| -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`01_Esquema_y_Datos.sql`](./01_Esquema_y_Datos.sql)                       | Crea la base de datos `E_commerce`, sus tablas y relaciones, y carga los datos iniciales de prueba.                                                   |
+| [`02_Consultas_Avanzadas.sql`](./02_Consultas_Avanzadas.sql)               | Resuelve 20 preguntas de análisis y reporteo de negocio (ventas, clientes, inventario, cohortes, RFM, proveedores y demanda).                         |
+| [`03_Funciones.sql`](./03_Funciones.sql)                                   | Implementa 20 funciones reutilizables para cálculos de negocio, validaciones, descuentos, envío, IVA y lealtad.                                       |
+| [`04_Seguridad.sql`](./04_Seguridad.sql)                                   | Configura roles, usuarios, permisos por tabla/columna, vistas restringidas (`v_info_clientes_basica`, `v_ventas_mi_sucursal`) y auditoría de accesos. |
+| [`05_Triggers.sql`](./05_Triggers.sql)                                     | Crea la tabla `log_cambios_precio` (si no existe) e implementa 20 triggers para validaciones, stock, auditoría y archivado.                           |
+| [`06_Eventos.sql`](./06_Eventos.sql)                                       | Habilita `event_scheduler`, crea `reporte_ventas_semanales` y programa 20 eventos de mantenimiento, alertas y reportes periódicos.                    |
+| [`07_Procedimientos_Almacenados.sql`](./07_Procedimientos_Almacenados.sql) | Implementa 20 procedimientos almacenados transaccionales para ventas, pagos, devoluciones, inventario, gestión de clientes y reportes.                |
 
 ## Modelo de datos
 
-La base de datos se llama `E_commerce`. El modelo contempla, entre otras, las entidades de productos, categorías, proveedores, sucursales, clientes, ventas y detalles de venta. También incluye promociones, pagos, devoluciones, carritos, reseñas, movimientos de inventario, reportes y tablas de auditoría.
-
-Los datos de ejemplo permiten ejecutar las consultas analíticas y probar las funciones, triggers y procedimientos sin tener que preparar registros manualmente.
+La base de datos `E_commerce` está estructurada sobre el motor **InnoDB** alrededor de seis entidades principales: **Categorías**, **Proveedores**, **Productos**, **Clientes**, **Ventas** y **Detalle de Ventas** (incluyendo `precio_unitario_congelado` para preservar el valor histórico). Además, integra tablas operativas y de soporte (`sucursales`, `promociones`, `carrito`, `carrito_detalle`, `pagos`, `devoluciones`, `resenas`, `direcciones_envio`, `movimientos_stock`), tablas de auditoría/alertas y tablas de reportes automáticos.
 
 ## Requisitos
 
-- MySQL **8.0.16 o posterior**.
-- Un cliente capaz de ejecutar scripts completos de MySQL, por ejemplo MySQL Workbench.
-- Una cuenta con permisos suficientes para crear bases de datos, funciones, triggers, procedimientos, eventos, roles y usuarios. Algunas instrucciones administrativas requieren privilegios elevados.
+- **MySQL Server 8.0.16 o superior**.
+- Cliente SQL compatible con bloques `DELIMITER` (por ejemplo, **MySQL Workbench 8** o consola `mysql`).
+- Usuario administrador (`root` o equivalente con `WITH GRANT OPTION` y privilegios `SUPER` / `SYSTEM_VARIABLES_ADMIN`) para crear la base de datos, roles, usuarios y activar el planificador de eventos.
 
-## Instalación y orden de ejecución
+## Instrucciones de ejecución
 
-1. Abre una conexión al servidor MySQL desde tu cliente.
-2. Ejecuta [`01_Esquema_y_Datos.sql`](./01_Esquema_y_Datos.sql) para crear y poblar la base de datos.
-3. Ejecuta [`02_Consultas_Avanzadas.sql`](./02_Consultas_Avanzadas.sql) para revisar los análisis sobre los datos cargados. Este paso puede repetirse cuando quieras consultar los resultados.
-4. Ejecuta [`03_Funciones.sql`](./03_Funciones.sql) para crear las funciones que utilizan algunos procedimientos.
-5. Ejecuta [`05_Triggers.sql`](./05_Triggers.sql) para instalar las validaciones y automatizaciones asociadas a cambios en las tablas.
-6. Ejecuta [`07_Procedimientos_Almacenados.sql`](./07_Procedimientos_Almacenados.sql) para crear y probar los procedimientos.
-7. Ejecuta [`06_Eventos.sql`](./06_Eventos.sql) para instalar los eventos programados.
-8. Ejecuta [`04_Seguridad.sql`](./04_Seguridad.sql) cuando los objetos de la base estén creados y quieras configurar los roles, usuarios y vistas de seguridad.
+Ejecuta cada archivo **como script completo** en el siguiente orden exacto:
 
-Ejecuta cada archivo como **script completo** para que el cliente procese correctamente las instrucciones `DELIMITER` usadas al definir funciones, triggers, eventos y procedimientos. Los archivos operan sobre `E_commerce`; mantén seleccionada la conexión correcta.
+1. [`01_Esquema_y_Datos.sql`](./01_Esquema_y_Datos.sql) — Crea la base de datos `E_commerce`, todas sus tablas y carga los datos de ejemplo.
+2. [`02_Consultas_Avanzadas.sql`](./02_Consultas_Avanzadas.sql) — Ejecuta las 20 consultas analíticas sobre los datos iniciales.
+3. [`03_Funciones.sql`](./03_Funciones.sql) — Crea las 20 funciones definidas por el usuario y corre consultas de prueba.
+4. [`04_Seguridad.sql`](./04_Seguridad.sql) — Crea los roles, usuarios, vistas de acceso restringido y asigna privilegios.
+5. [`05_Triggers.sql`](./05_Triggers.sql) — Crea los 20 disparadores de validación, actualización y auditoría.
+6. [`06_Eventos.sql`](./06_Eventos.sql) — Activa el `event_scheduler` y programa los 20 eventos automáticos.
+7. [`07_Procedimientos_Almacenados.sql`](./07_Procedimientos_Almacenados.sql) — Crea los 20 procedimientos almacenados y ejecuta pruebas de lectura.
 
-## Comprobaciones incluidas
+## Verificaciones incluidas
 
-Varios scripts incorporan consultas para verificar los objetos creados:
+Al final de los scripts se incluyen comandos rápidos para validar la correcta creación de los objetos:
 
-- Funciones: consultas de ejemplo al final de `03_Funciones.sql`.
-- Triggers: `SHOW TRIGGERS FROM E_commerce`.
-- Eventos: consulta del estado de `event_scheduler` y `SHOW EVENTS FROM E_commerce`.
-- Procedimientos: `SHOW PROCEDURE STATUS` y llamadas de ejemplo al final de `07_Procedimientos_Almacenados.sql`.
-- Seguridad: `SHOW GRANTS` para revisar los permisos de los roles.
+- **Funciones (`03`):** llamadas `SELECT` de ejemplo sobre cálculos y validaciones.
+- **Seguridad (`04`):** `SHOW GRANTS FOR 'Analista_Datos';`.
+- **Triggers (`05`):** `SHOW TRIGGERS FROM E_commerce;`.
+- **Eventos (`06`):** `SHOW VARIABLES LIKE 'event_scheduler';` y `SHOW EVENTS FROM E_commerce;`.
+- **Procedimientos (`07`):** `SHOW PROCEDURE STATUS WHERE Db = 'E_commerce';` y llamadas de lectura (`sp_ObtenerDashboardAdmin`, `sp_BuscarProductos`).
 
-Los eventos requieren que el planificador de MySQL esté habilitado y que la cuenta tenga permiso para cambiar esa configuración. El script de eventos intenta habilitarlo.
+## Consideraciones técnicas
 
-## Precauciones importantes
-
-- **El script `01_Esquema_y_Datos.sql` elimina la base de datos `E_commerce` si ya existe y la vuelve a crear.** Su ejecución borra los datos previos de esa base; respalda cualquier información que necesites conservar.
-- `04_Seguridad.sql` crea cuentas con credenciales de ejemplo y modifica usuarios, privilegios y parámetros globales del servidor. Revisa el archivo, reemplaza las credenciales antes de usarlo y confirma el impacto de sus instrucciones administrativas, incluida la eliminación de una cuenta `root` configurada para acceso remoto. No lo ejecutes sin autorización en un servidor compartido o de producción.
-- `06_Eventos.sql` activa tareas automáticas. Algunas limpian tablas temporales o purgan registros que cumplen ciertas condiciones; revisa su código y el estado del planificador antes de habilitarlas en un entorno con datos reales.
-- Los usuarios, contraseñas y datos incluidos son únicamente para demostración. No reutilices credenciales de ejemplo en despliegues reales.
-
-## Alcance
-
-El proyecto está preparado como ejercicio demostrativo sobre SQL y funcionalidades de MySQL. Antes de adaptarlo a producción, se deben revisar las políticas de acceso, credenciales, reglas de retención y eliminación de datos, configuración del planificador y necesidades de respaldo del entorno destino.
+- **Reinicio de base de datos:** `01_Esquema_y_Datos.sql` ejecuta `DROP DATABASE IF EXISTS E_commerce;`, por lo que sobrescribe cualquier versión previa de esa base de datos.
+- **Privilegios y credenciales de prueba:** `04_Seguridad.sql` crea usuarios con contraseñas demostrativas, elimina `'root'@'%'` para restringir el acceso remoto de `root` y modifica `log_error_verbosity`. No debe ejecutarse en un servidor de producción sin ajustar credenciales y políticas.
+- **Codificación:** Los scripts `05`, `06` y `07` están escritos en ASCII estándar (sin caracteres especiales ni `ñ`) para evitar errores de codificación al abrir o ejecutar en MySQL Workbench 8.
